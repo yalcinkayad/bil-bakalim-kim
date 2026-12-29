@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Bil bakalım kim?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kartı gören ünlüyü bilir, öteki sorup bulur. İki kişilik ünlü tahmin oyunu.">
+<meta name="theme-color" content="#a5160f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bil bakalım">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(fonts/lilita-one-latin-400-normal.woff2) format('woff2');unicode-range:U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(fonts/lilita-one-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+100-130, U+132-151, U+154-161, U+164-17F, U+192, U+1FC-1FF, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20AA, U+20AE, U+20B4, U+20B8-20B9, U+20BD}
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+100-130, U+132-151, U+154-161, U+164-17F, U+192, U+1FC-1FF, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20AA, U+20AE, U+20B4, U+20B8-20B9, U+20BD}
+@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2');unicode-range:U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+100-130, U+132-151, U+154-161, U+164-17F, U+192, U+1FC-1FF, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20AA, U+20AE, U+20B4, U+20B8-20B9, U+20BD}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2');unicode-range:U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+100-130, U+132-151, U+154-161, U+164-17F, U+192, U+1FC-1FF, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20AA, U+20AE, U+20B4, U+20B8-20B9, U+20BD}
+:root{color-scheme:light;--red:#d3281c;--deep:#a5160f;--paper:#fff7e8;--ink:#2b0d10;--sun:#ffc62b;--teal:#0b6f74}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--red:#8e1710;--deep:#640c08;--paper:#fbeed6}}
+:root[data-theme=dark]{--red:#8e1710;--deep:#640c08;--paper:#fbeed6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:#fff;font:17px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{max-width:520px;min-height:100%;margin:auto;padding:18px 16px 24px;display:flex;flex-direction:column;gap:16px}
+h1,h2,.big{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:44px}h2{font-size:34px}p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--deep);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.go{background:var(--sun);color:var(--ink);font-size:20px;min-height:60px;box-shadow:0 5px 0 #b87800}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b87800}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.stage{display:flex;justify-content:center;background:var(--deep);margin:0 -16px;padding:16px 8px 0;overflow:hidden}
+.stage svg{width:36%;height:auto;flex:none;margin:0 -3%}.stage svg:nth-child(2){width:44%;z-index:1}
+label{display:block;font-weight:500}
+input{width:100%;min-height:48px;margin-top:4px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);padding:8px 14px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{min-height:44px;padding:8px 14px;font-weight:500;font-size:16px}
+.chips button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:700}
+.note{font-size:15px}
+.score{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.score button{min-height:44px;font-size:15px;padding:6px 12px}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center}
+.mid svg{width:58%;margin:auto}
+.card{background:var(--paper);color:var(--ink);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;align-items:flex-end;gap:6px;padding:14px 16px 0;background:var(--sun)}
+.top svg{width:104px;flex:none;display:block}.top div{flex:1;padding-bottom:14px}
+.top h2{font-size:clamp(25px,8vw,36px);overflow-wrap:break-word}
+.body{padding:14px 16px 16px;font-size:16px}
+.tip{background:var(--teal);color:#fff;border-radius:14px;padding:12px 14px}
+.dots{display:flex;gap:4px}.dots i{flex:1;height:14px;border-radius:4px;background:var(--sun)}.dots i.e,.dots i.h,.dots i.b,.dots i.t{background:var(--deep)}
+.yes{background:#fff;color:var(--ink);font-size:19px;min-height:62px}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:16px}
+.how b{color:var(--sun)}
+.win{display:grid;grid-template-columns:1fr 1fr;gap:10px}.win div{background:var(--deep);border-radius:18px;padding:14px;overflow-wrap:anywhere}.win .big{font-size:52px}
+.lead{background:var(--sun)!important;color:var(--ink)}
+.link{background:none;text-decoration:underline;font-weight:500;font-size:15px}
+footer{font-size:13px;margin-top:auto}footer a{color:inherit}
+@media(prefers-reduced-motion:no-preference){.pop{animation:p .3s ease-out}@keyframes p{from{transform:scale(.94)}}}
+</style></head><body><main id="app"><h1>Bil bakalım kim?</h1><p>Kartlar karıştırılıyor…</p></main>
+<script>
+{
+const CATS={spor:'Spor',muzik:'Müzik',oyuncu:'Oyuncu ve yönetmen',komedi:'Komedi',sanat:'Ressam ve sanatçı',yazar:'Yazar ve şair',medya:'Gazeteci ve TV',devlet:'Devlet ve siyaset',bilim:'Bilim, tarih, iş dünyası',dunya:'Dünya starları'};
+const app=document.getElementById('app'),KEY='bbk1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D=[],S={v:'home',names:['1. oyuncu','2. oyuncu'],cats:Object.keys(CATS),lvl:1,tr:0,max:20,rounds:10,used:[],pts:[0,0],round:0,holder:0,card:null,log:[],tips:0,hide:false,last:null};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const ACC={spor:['#0b6f74','#1c1210'],muzik:['#5b2a86','#6b2f12'],oyuncu:['#1d4e9e','#3a1c0c'],komedi:['#e8590c','#9c5a12'],sanat:['#2f7d4f','#5a2a10'],yazar:['#6b4a2b','#8a8178'],medya:['#33475b','#2a1710'],devlet:['#1f2a44','#6f6a68'],bilim:['#0f766e','#d8d2c8'],dunya:['#c2255c','#e0a52a']};
+function fig(c){
+ const [b,h]=ACC[c],sk='#f0b98d',sh='#d9986c';
+ const hair={spor:`<path d="M58 78q-6-50 42-52 48 2 42 52-6-22-20-28-24 8-44 0-14 6-20 28z" fill="${h}"/><path d="M57 66q43-16 86 0v10q-43-14-86 0z" fill="#fff"/><path d="M136 46q34 4 26 58-16-6-20-34z" fill="${h}"/>`,
+ muzik:`<path d="M52 128q-14-104 48-104t48 104l-14 6q10-60-6-80-28 10-56 0-16 20-6 80z" fill="${h}"/>`,
+ oyuncu:`<path d="M58 82q-8-56 42-58 52 0 42 58-4-20-12-30-34 6-52-8-14 12-20 38z" fill="${h}"/>`,
+ komedi:[[62,60],[74,40],[96,30],[120,36],[136,54],[142,76],[58,80]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="${h}"/>`).join(''),
+ sanat:`<path d="M58 92q-4-30 6-44h72q10 14 6 44l-8-26H66z" fill="${h}"/><path d="M48 54q4-36 60-34 48 2 44 30-50-12-104 4z" fill="#c2255c"/><path d="M104 20l4-12 5 13z" fill="#c2255c"/>`,
+ yazar:`<path d="M56 96q-10-70 44-70t44 70l-8-22q-4-22-14-26-26 8-48 0-10 6-12 26z" fill="${h}"/>`,
+ medya:`<path d="M58 80q-8-52 42-54 50 2 42 54-4-22-14-32-40-6-56 4-10 10-14 28z" fill="${h}"/>`,
+ devlet:`<path d="M58 88q-10-56 42-58 52 2 42 58l-8-30q-34-14-68 0z" fill="${h}"/>`,
+ bilim:[[56,70],[60,50],[78,36],[100,28],[122,36],[140,50],[144,70],[52,90],[148,90]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="16" fill="${h}"/>`).join(''),
+ dunya:`<path d="M54 120q-16-94 46-96t46 96l-12-2q8-48-6-68-28 12-56 0-14 20-6 68z" fill="${h}"/>`}[c];
+ const prop={spor:`<circle cx="158" cy="188" r="31" fill="#fff"/><path d="M130 178q28 4 34-20M128 196q34 10 52-22M150 218q-2-26 38-30" fill="none" stroke="#1d4e9e" stroke-width="6"/>`,
+ muzik:`<path d="M146 146l14 10-34 62-10-6z" fill="#2b0d10"/><circle cx="158" cy="140" r="19" fill="#c9ccd1"/><path d="M144 134h28M143 144h30M158 121v38" stroke="#7d828a" stroke-width="3"/>`,
+ oyuncu:`<path d="M112 172h74v46h-74z" fill="#2b0d10"/><path d="M110 156l74-10 2 16-74 10z" fill="#fff"/><path d="M124 154l10 15 12-2-10-15zM150 150l10 15 12-2-10-15z" fill="#2b0d10"/>`,
+ komedi:`<path d="M100 164l-28-15v32zM100 164l28-15v32z" fill="#ffd84d"/><circle cx="100" cy="165" r="8" fill="#c2255c"/>`,
+ sanat:`<path d="M112 190q8-38 48-34 34 6 26 34-8 24-34 18-8-14-20-6-20 4-20-12z" fill="#c98f55"/><circle cx="136" cy="174" r="7" fill="#d3281c"/><circle cx="156" cy="168" r="7" fill="#ffc62b"/><circle cx="173" cy="180" r="7" fill="#1d4e9e"/>`,
+ yazar:`<path d="M100 178q26-12 44 2 18-14 44-2v40h-88z" fill="#fff"/><path d="M144 180v38M112 188q14-4 24 2M112 200q14-4 24 2M152 190q12-6 26-2M152 202q12-6 26-2" stroke="#b9a78c" stroke-width="3" fill="none"/>`,
+ medya:`<path d="M93 150h14l8 50-15 18-15-18z" fill="#d3281c"/><path d="M130 160h48v58h-48z" fill="#fff"/><path d="M137 170h34v12h-34zM137 190h34M137 200h34M137 210h20" stroke="#33475b" stroke-width="3" fill="#33475b"/>`,
+ devlet:`<path d="M76 146l24 18 24-18-24 74z" fill="#fff"/><path d="M93 160h14l7 44-14 16-14-16z" fill="#d3281c"/>`,
+ bilim:`<path d="M146 146h20v24l20 44q2 6-6 6h-48q-8 0-6-6l20-44z" fill="#e8fbff"/><path d="M137 192h38l11 22q2 6-6 6h-48q-8 0-6-6z" fill="#ffc62b"/><circle cx="152" cy="204" r="5" fill="#fff"/>`,
+ dunya:`<path d="M156 144l10 24 26 2-20 17 6 26-22-14-22 14 6-26-20-17 26-2z" fill="#ffc62b"/>`}[c];
+ return `<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M16 220q0-66 60-76h48q60 10 60 76z" fill="${b}"/><path d="M124 144q60 10 60 76h-40q4-50-20-76z" fill="#0003"/><path d="M82 116h36v32q-18 18-36 0z" fill="${sh}"/><path d="M60 72q0-36 40-36t40 36q0 58-40 60-40-2-40-60z" fill="${sk}"/><path d="M122 42q18 10 18 30 0 58-40 60 30-22 22-90z" fill="${sh}"/>${hair}<text x="99" y="117" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="58" fill="#2b0d10">?</text>${prop}</svg>`}
+const pool=()=>D.filter(d=>S.cats.includes(d.c)&&(S.lvl===2||d.l===1)&&!(S.tr&&d.f));
+const fresh=()=>{const u=new Set(S.used);return pool().filter(d=>!u.has(d.n))};
+const cur=()=>D.find(d=>d.n===S.card);
+const left=()=>S.max-S.log.length;
+const fmt=n=>n.toLocaleString('tr-TR');
+function deal(){
+ let f=fresh();
+ if(!f.length){const p=new Set(pool().map(d=>d.n));S.used=S.used.filter(n=>!p.has(n));f=pool().filter(d=>d.n!==S.card)}
+ // Türk ağırlıklı: 5 karttan yaklaşık 4'ü Türk ünlü
+ const home=f.filter(d=>!d.f),away=f.filter(d=>d.f);
+ if(home.length&&away.length)f=Math.random()<.8?home:away;
+ // önce kategori, sonra isim: kalabalık kategoriler ötekileri ezmesin
+ const cs=[...new Set(f.map(d=>d.c))],w=cs.map(c=>Math.sqrt(f.filter(d=>d.c===c).length));let r=Math.random()*w.reduce((a,b)=>a+b),k=0;while(k<cs.length-1&&(r-=w[k])>0)k++;
+ const c=cs[k],g=f.filter(d=>d.c===c);
+ S.card=g[Math.random()*g.length|0].n;S.used.push(S.card);S.log=[];S.tips=0;S.hide=false}
+const chip=(a,v,on,t)=>`<button data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
+const bar=()=>`<div class="score"><span>${esc(S.names[0])} ${S.pts[0]} · ${esc(S.names[1])} ${S.pts[1]}</span><button data-a="end">Oyunu bitir</button></div>`;
+const V={
+home(){const n=pool().length,f=fresh().length;return `
+<div class="stage">${fig('muzik')+fig('spor')+fig('sanat')}</div>
+<div><h1>Bil bakalım kim?</h1><p>Kartı gören ünlüyü bilir, öteki sorup bulur.</p></div>
+${S.round?`<button class="go" data-a="resume">Kaldığımız yerden devam (${S.pts[0]} – ${S.pts[1]})</button>`:''}
+<div class="row"><label>1. oyuncu<input id="n0" maxlength="14" value="${esc(S.names[0])}"></label><label>2. oyuncu<input id="n1" maxlength="14" value="${esc(S.names[1])}"></label></div>
+<fieldset><legend>Kimler çıksın?</legend><div class="chips">${chip('lvl',1,S.lvl===1,'En ünlüler')+chip('lvl',2,S.lvl===2,'Bütün kartlar')}</div><div class="chips">${chip('tr',0,!S.tr,'Türk ağırlıklı')+chip('tr',1,!!S.tr,'Sadece Türkler')}</div></fieldset>
+<fieldset><legend>Kategoriler</legend><div class="chips">${chip('all','',S.cats.length===10,'Hepsi')+Object.entries(CATS).map(([k,t])=>chip('cat',k,S.cats.length<10&&S.cats.includes(k),t)).join('')}</div></fieldset>
+<fieldset><legend>Soru hakkı</legend><div class="chips">${[10,15,20].map(x=>chip('max',x,S.max===x,x)).join('')}</div></fieldset>
+<fieldset><legend>Kaç kart oynansın?</legend><div class="chips">${[6,10,20,0].map(x=>chip('rounds',x,S.rounds===x,x||'Sınırsız')).join('')}</div></fieldset>
+<button class="go" data-a="start" ${n?'':'disabled'}>${S.round?'Yeni oyun başlat':'Oyuna başla'}</button>
+<p class="note">Bu seçimde ${fmt(n)} kart var, ${fmt(f)} tanesi henüz çıkmadı. <button class="link" data-a="reset">Çıkanları desteye geri koy</button></p>
+<ul class="how"><li><b>Kart sende:</b> ismi söyleme, soruları evet ya da hayır diye yanıtla.</li><li><b>Tahmin sende:</b> “Sporcu mu?”, “Yaşıyor mu?”, “Kadın mı?” gibi sor.</li><li><b>Puan:</b> bilince kalan soru hakkı kadar puan alırsın. İpucu 2, yanlış tahmin 1 hak götürür.</li></ul>
+<footer>Kart bilgileri <a href="https://tr.wikipedia.org">Türkçe Vikipedi</a>’den kısaltıldı (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr">CC BY-SA 4.0</a>), Aralık 2026.</footer>`},
+pass(){const h=S.names[S.holder],g=S.names[1-S.holder];return bar()+`<div class="mid pop">${fig(S.cats[S.round%S.cats.length])}<div><h2>Telefonu ${esc(h)} alsın</h2><p>${esc(g)}, ekrana bakma! Bu kartta sen soracaksın.</p></div><button class="go" data-a="open">Kartı aç</button><p>${S.round}. kart${S.rounds?` / ${S.rounds}`:''}</p></div>`},
+play(){const d=cur(),n=left(),g=S.names[1-S.holder];const t=S.tips?d.h.slice(0,S.tips):[];
+return bar()+`<div class="card pop"><div class="top">${fig(d.c)}<div><h2>${S.hide?'Kart gizli':esc(d.n)}</h2><p>${S.hide?'':esc(CATS[d.c])}</p></div></div>
+<div class="body"><p>${S.hide?'Telefonu çevirsen de isim görünmez.':esc(d.x)}</p></div></div>
+<div class="row"><button data-a="hide">${S.hide?'Kartı göster':'Kartı gizle'}</button><button data-a="swap" ${S.log.length?'disabled':''}>Tanımıyorum, değiştir</button></div>
+${t.map((x,i)=>`<p class="tip"><b>${i+1}. ipucu, sesli oku:</b> ${esc(x)}</p>`).join('')}
+<div><p class="score"><span>${esc(g)} için ${n} hak kaldı</span><button data-a="undo" ${S.log.length?'':'disabled'}>Geri al</button></p><div class="dots" style="margin-top:8px">${Array.from({length:S.max},(_,i)=>`<i class="${i<S.log.length?S.log[i][0]:''}"></i>`).join('')}</div></div>
+${n>0?`<p>Yanıtın neydi?</p><div class="row"><button class="yes" data-a="ans" data-v="e">Evet</button><button class="yes" data-a="ans" data-v="h">Hayır</button><button class="yes" data-a="ans" data-v="b">Kısmen</button></div>
+<div class="row"><button data-a="tip" ${S.tips>=d.h.length||n<3?'disabled':''}>İpucu ver (−2)</button><button data-a="ans" data-v="t">Yanlış tahmin (−1)</button></div>`:`<p><b>Hak bitti.</b> ${esc(g)} son bir tahmin yapabilir.</p>`}
+<div class="row"><button class="go" data-a="won">Bildi!</button><button class="go" style="background:var(--paper);box-shadow:0 5px 0 #c9b48e" data-a="lost">Bilemedi</button></div>`},
+result(){const d=cur(),w=S.last;return bar()+`<div class="mid pop">${fig(d.c)}<div><p>${w.p?`${esc(w.g)} ${w.p} puan aldı`:'Bu kart kimseye yaramadı'}</p><h1>${esc(d.n)}</h1></div><p>${esc(d.x)}</p><button class="go" data-a="next">${S.rounds&&S.round>=S.rounds?'Sonucu gör':'Sıradaki kart'}</button></div>`},
+final(){const [a,b]=S.pts,m=a===b?'Berabere!':`${S.names[a>b?0:1]} kazandı!`;return `<div class="stage">${fig('komedi')+fig('dunya')+fig('yazar')}</div><div class="mid pop"><h1>${esc(m)}</h1><div class="win">${[0,1].map(i=>`<div class="${S.pts[i]>S.pts[1-i]?'lead':''}">${esc(S.names[i])}<div class="big" style="padding:0;background:none">${S.pts[i]}</div>puan</div>`).join('')}</div><button class="go" data-a="start">Rövanş</button><button data-a="home">Ayarlara dön</button></div>`}
+};
+function draw(){app.innerHTML=V[S.v]();save()}
+const go=v=>{S.v=v;draw();scrollTo(0,0)};
+const A={
+lvl(v){S.lvl=+v},tr(v){S.tr=+v},all(){S.cats=Object.keys(CATS)},
+cat(v){S.cats=S.cats.length===10?[v]:S.cats.includes(v)?S.cats.filter(x=>x!==v):[...S.cats,v];if(!S.cats.length)S.cats=Object.keys(CATS)},
+max(v){S.max=+v},rounds(v){S.rounds=+v},reset(){S.used=[]},
+start(){if(!pool().length)return;S.names=S.names.map((n,i)=>n.trim()||(i+1)+'. oyuncu');S.pts=[0,0];S.round=1;S.holder=Math.random()*2|0;deal();S.v='pass'},
+resume(){S.v='pass'},home(){S.v='home'},open(){S.v='play'},hide(){S.hide=!S.hide},swap(){deal()},
+ans(v){if(left()>0)S.log.push(v)},
+tip(){S.tips++;S.log.push('t:tip','t:tip')},
+undo(){const x=S.log.pop();if(x==='t:tip'){S.log.pop();S.tips--}},
+won(){const p=Math.max(1,left());S.pts[1-S.holder]+=p;S.last={p,g:S.names[1-S.holder]};S.v='result'},
+lost(){S.last={p:0,g:S.names[1-S.holder]};S.v='result'},
+next(){if(S.rounds&&S.round>=S.rounds)return A.end();S.round++;S.holder=1-S.holder;deal();S.v='pass'},
+end(){S.round=0;S.v='final'}
+};
+app.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||b.disabled)return;const v=S.v,a=b.dataset.a;A[a](b.dataset.v);
+ if(S.v!==v)go(S.v);else{draw();app.querySelector(`[data-a="${a}"]${b.dataset.v?`[data-v="${b.dataset.v}"]`:''}`)?.focus({preventScroll:true})}});
+app.addEventListener('input',e=>{const m=/^n([01])$/.exec(e.target.id);if(m){S.names[+m[1]]=e.target.value;save()}});
+async function start(){
+ try{const r=await fetch('cards.json');if(!r.ok)throw 0;D=await r.json()}catch{app.innerHTML='<h1>Bil bakalım kim?</h1><p>Kartlar yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.</p>';return}
+ Object.assign(S,load());
+ if(!V[S.v]||(['play','pass','result'].includes(S.v)&&!cur())){S.v='home';S.round=0}
+ draw()}
+start();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
