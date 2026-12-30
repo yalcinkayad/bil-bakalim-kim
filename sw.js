@@ -1,6 +1,6 @@
 // Dosyaları telefonda saklar; oyun internetsiz de açılır. İnternet varsa arka planda tazeler.
-const CACHE='bil-bakalim-1';
-const FILES=['./','index.html','cards.json','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png',
+const CACHE='bil-bakalim-2';
+const FILES=['./','index.html','cards.json','manifest.webmanifest','icons/v2-icon-192.png','icons/v2-icon-512.png',
  ...['lilita-one-latin-400','lilita-one-latin-ext-400','rubik-latin-400','rubik-latin-ext-400','rubik-latin-500','rubik-latin-ext-500','rubik-latin-700','rubik-latin-ext-700'].map(f=>`fonts/${f}-normal.woff2`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 // Aynı adreste başka uygulamalar olabilir: yalnızca bu oyunun eski kopyaları silinir.
